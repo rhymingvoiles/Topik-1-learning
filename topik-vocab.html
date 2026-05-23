@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPIK I 어휘 · Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#09090B;color:#FAFAFA;font-family:'DM Sans',system-ui;-webkit-font-smoothing:antialiased}
+#app{min-height:100vh}
+
+.header{background:#111113;border-bottom:1px solid #1F1F23;padding:18px 20px}
+.header-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.h1{font-size:20px;font-weight:700;letter-spacing:-.03em;margin:0}
+.h1 .accent{color:#A78BFA}
+.h1-sub{font-size:12px;color:#52525B;margin-top:2px}
+
+.content{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.stat{background:#111113;border:1px solid #1F1F23;border-radius:10px;padding:12px 14px}
+.stat-val{font-size:22px;font-weight:700}
+.stat-label{font-size:11px;color:#52525B;margin-top:1px}
+
+.study-all{
+  width:100%;background:linear-gradient(135deg,#7C3AED,#4F46E5);
+  border:none;border-radius:12px;padding:15px 20px;
+  color:white;font-size:15px;font-weight:700;cursor:pointer;
+  margin-bottom:16px;letter-spacing:-.01em;
+  box-shadow:0 4px 20px rgba(124,58,237,0.3);
+  font-family:'DM Sans',system-ui;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity .15s;
+}
+.study-all:hover{opacity:.88}
+.badge{background:rgba(255,255,255,0.2);border-radius:20px;padding:2px 10px;font-size:13px}
+
+.filters{display:flex;gap:6px;margin-bottom:20px}
+.f-btn{
+  padding:6px 14px;border-radius:20px;border:1px solid #27272A;
+  font-size:12px;font-weight:600;cursor:pointer;
+  background:transparent;color:#71717A;transition:all .12s;
+  font-family:'DM Sans',system-ui;
+}
+.f-btn.active{background:#27272A;border-color:#A78BFA;color:#A78BFA}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.cat-card{
+  background:#111113;border:1px solid #1F1F23;
+  border-radius:10px;padding:12px 10px;text-align:left;
+  cursor:pointer;transition:background .12s,border-color .12s;
+  width:100%;font-family:'DM Sans',system-ui;
+}
+.cat-card:hover{background:#17171A}
+.cat-emoji{font-size:22px;margin-bottom:5px;display:block}
+.cat-name{font-size:11px;font-weight:600;color:#FAFAFA;margin-bottom:6px;line-height:1.3;display:block}
+.cat-bar-wrap{height:2px;background:#27272A;border-radius:2px;margin-bottom:5px}
+.cat-bar-fill{height:100%;border-radius:2px;transition:width .3s}
+.cat-foot{display:flex;justify-content:space-between;font-size:10px}
+.cat-due{font-weight:600}
+.cat-tot{color:#52525B}
+
+/* STUDY */
+.study-header{background:#111113;border-bottom:1px solid #1F1F23;padding:10px 16px}
+.study-header-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.back-btn{
+  background:none;border:1px solid #27272A;color:#71717A;
+  cursor:pointer;font-size:13px;padding:4px 10px;border-radius:6px;
+  font-family:'DM Sans',system-ui;white-space:nowrap;
+}
+.back-btn:hover{border-color:#3F3F46;color:#A1A1AA}
+.prog-wrap{flex:1;height:4px;background:#27272A;border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;transition:width .3s}
+.study-counter{font-size:12px;color:#71717A;min-width:40px;text-align:right}
+.study-score{font-size:12px;font-weight:600;color:#4ADE80;min-width:50px;text-align:right}
+
+.study-body{max-width:600px;margin:0 auto;padding:0 16px 32px;width:100%}
+.dir-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.cat-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.dir-tabs{display:flex;gap:4px}
+.dir-btn{
+  padding:3px 10px;border-radius:20px;border:1px solid #27272A;
+  font-size:11px;font-weight:600;cursor:pointer;
+  background:transparent;color:#52525B;transition:all .12s;
+  font-family:'DM Sans',system-ui;
+}
+.dir-btn.active{background:#27272A}
+
+.card{
+  background:#111113;border:1px solid #1F1F23;
+  border-radius:16px;padding:36px 28px;text-align:center;
+  margin-bottom:16px;transition:border-color .2s,box-shadow .2s;
+}
+.card-ko{
+  font-family:'Noto Serif KR',serif;font-size:52px;font-weight:700;
+  color:#FAFAFA;line-height:1.2;margin-bottom:10px;letter-spacing:-.02em;display:block
+}
+.card-en{font-size:22px;font-weight:600;color:#FAFAFA;line-height:1.3;margin-bottom:10px;display:block}
+.card-hint{font-size:12px;color:#3F3F46;display:block}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.opt{
+  background:#111113;border:1px solid #1F1F23;border-radius:10px;
+  padding:13px 10px;text-align:center;cursor:pointer;
+  transition:background .12s,border-color .12s;color:#D4D4D8;
+  font-family:'DM Sans',system-ui;font-size:13px;font-weight:500;
+  min-height:56px;display:flex;align-items:center;justify-content:center;
+  line-height:1.4;width:100%;
+}
+.opt:hover:not([disabled]){background:#18181B}
+.opt.correct{background:#052E16;border-color:#22C55E;color:#4ADE80;cursor:default}
+.opt.wrong{background:#2D0A0A;border-color:#EF4444;color:#F87171;cursor:default}
+.opt[disabled]:not(.correct):not(.wrong){cursor:default;opacity:.6}
+.opt-ko{font-family:'Noto Serif KR',serif;font-size:18px}
+
+.feedback{
+  padding:11px 14px;border-radius:10px;margin-bottom:10px;text-align:center;font-size:13px;display:block;
+}
+.feedback.correct{background:#052E16;border:1px solid #22C55E44}
+.feedback.wrong{background:#2D0A0A;border:1px solid #EF444444}
+.fb-ok{color:#4ADE80;font-weight:700}
+.fb-wrong{color:#F87171}
+.fb-ans{color:#FAFAFA;font-weight:600}
+
+.next-btn{
+  width:100%;background:#18181B;border:1px solid #27272A;
+  border-radius:10px;padding:13px;color:#FAFAFA;
+  font-size:14px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',system-ui;transition:background .12s;
+}
+.next-btn:hover{background:#1F1F23}
+
+/* RESULT */
+.result{display:flex;align-items:center;justify-content:center;min-height:100vh}
+.result-inner{text-align:center;padding:32px;max-width:360px;width:100%}
+.result-emoji{font-size:72px;margin-bottom:16px;line-height:1;display:block}
+.result-pct{
+  font-size:52px;font-weight:800;letter-spacing:-.04em;margin-bottom:4px;
+  background:linear-gradient(135deg,#A78BFA,#6366F1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block
+}
+.result-msg{font-size:18px;font-weight:600;color:#FAFAFA;margin-bottom:8px;display:block}
+.result-sub{color:#52525B;font-size:14px;margin-bottom:32px;display:block}
+.result-btns{display:grid;gap:8px}
+.r-primary{
+  background:linear-gradient(135deg,#7C3AED,#4F46E5);border:none;border-radius:12px;
+  padding:13px;color:white;font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',system-ui;transition:opacity .12s;width:100%;
+}
+.r-primary:hover{opacity:.9}
+.r-secondary{
+  background:#111113;border:1px solid #27272A;border-radius:12px;padding:13px;
+  color:#D4D4D8;font-size:15px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',system-ui;transition:background .12s;width:100%;
+}
+.r-secondary:hover{background:#18181B}
+
+.loader{display:flex;align-items:center;justify-content:center;height:100vh;color:#71717A;font-size:15px}
+
+@media(max-width:480px){
+  .cat-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .card-ko{font-size:40px}
+  .card-en{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="loader">불러오는 중…</div></div>
+<script>
+'use strict';
+
+// ═══════════════ VOCAB DATA ═══════════════
+const V=[
+[1,"가게","store, shop"],[2,"가격","price"],[3,"가구","furniture"],[4,"가깝다","close (nearby)"],
+[5,"가끔","sometimes"],[6,"가다","go"],[7,"가르치다","teach"],[8,"가방","bag"],
+[9,"가볍다","light (weight)"],[10,"가수","singer"],[11,"가슴","chest"],[12,"가요","Korean pop song"],
+[13,"가운데","middle, center"],[14,"가위","scissors"],[15,"가을","autumn, fall"],
+[16,"가장","most"],[17,"가져가다","take away"],[18,"가져오다","bring"],
+[19,"가족","family"],[20,"가지","branch"],[21,"가지다","have, possess"],[22,"각","each"],
+[23,"간","while, liver"],[24,"간단하다","simple, easy"],[25,"간단히","simply"],
+[26,"간식","snack"],[27,"간장","soy sauce"],[28,"간호사","nurse"],
+[29,"갈비","spareribs"],[30,"갈비탕","spareribs soup"],[31,"갈색","brown"],
+[32,"갈아타다","transfer (transport)"],[33,"감","persimmon"],[34,"감기","cold (illness)"],
+[35,"감기약","cold medicine"],[36,"감다","close (eyes)"],[37,"감동","deep feeling, moved"],
+[38,"감동하다","be moved, impressed"],[39,"감사","gratitude"],[40,"감사드립니다","thank you (humble)"],
+[41,"감사하다","be grateful"],[42,"감사합니다","thank you"],[43,"감자","potato"],
+[44,"감자탕","potato soup"],[45,"갑자기","suddenly"],[46,"값","price, value"],
+[47,"강","river"],[48,"강아지","puppy"],[49,"강좌","lecture, course"],[50,"갖다","have"],
+[51,"같다","same"],[52,"같이","together"],[53,"개","dog; piece (counter)"],
+[54,"개나리","forsythia"],[55,"개인","individual"],[56,"거기","there"],
+[57,"거리","street"],[58,"거실","living room"],[59,"거울","mirror"],
+[60,"거의","almost, nearly"],[61,"거짓말","lie"],[62,"걱정","worry, concern"],
+[63,"걱정하다","worry"],[64,"건강","health"],[65,"건강하다","be healthy"],
+[66,"건너가다","cross (a road)"],[67,"건너다","cross over"],
+[68,"건너편","opposite side"],[69,"건물","building"],[70,"건배","cheers, toast"],
+[71,"걷다","walk"],[72,"걸다","call; hang"],[73,"걸리다","take (time); catch"],
+[74,"걸어가다","walk there"],[75,"걸어오다","walk here"],
+[76,"검은색","black"],[77,"것","thing, it"],[78,"게임","game"],
+[79,"겨울","winter"],[80,"겨울방학","winter vacation"],
+[81,"결과","result"],[82,"결정","decision"],[83,"결정하다","decide"],
+[84,"결혼","marriage"],[85,"결혼식","wedding ceremony"],[86,"결혼하다","get married"],
+[87,"경기","competition, game"],[88,"경기장","stadium"],[89,"경복궁","Gyeongbokgung Palace"],
+[90,"경주","Gyeongju"],[91,"경찰","police"],[92,"경찰관","police officer"],
+[93,"경찰서","police station"],[94,"경치","scenery, view"],[95,"경험","experience"],
+[96,"계단","stairs"],[97,"계란","egg"],[98,"계산하다","calculate, pay bill"],
+[99,"계속","continue"],[100,"계시다","be (honorific)"],
+[101,"계절","season"],[102,"계획","plan"],[103,"고기","meat"],
+[104,"고등학교","high school"],[105,"고등학생","high school student"],
+[106,"고르다","choose"],[107,"고마웠습니다","thank you (past)"],
+[108,"고맙다","thankful"],[109,"고맙습니다","thank you"],
+[110,"고모","paternal aunt"],[111,"고모부","paternal uncle (aunt's husband)"],
+[112,"고속버스","express bus"],[113,"고양이","cat"],
+[114,"고장","malfunction, broken"],[115,"고추","red pepper"],
+[116,"고추장","red pepper paste"],[117,"고치다","fix, repair"],
+[118,"고프다","hungry"],[119,"고향","hometown"],[120,"곧","soon"],
+[121,"골목","alley"],[122,"골프","golf"],[123,"곱다","beautiful"],
+[124,"곳","place"],[125,"공","ball"],[126,"공간","space"],
+[127,"공기","air"],[128,"공무원","public official"],[129,"공부","study"],
+[130,"공부하다","study"],[131,"공연","performance, show"],[132,"공원","park"],
+[133,"공중전화","payphone, public phone"],[134,"공짜","free of charge"],
+[135,"공책","notebook"],[136,"공항","airport"],[137,"공휴일","public holiday"],
+[138,"과","department; and (particle)"],[139,"과거","past"],[140,"과일","fruit"],
+[141,"과자","snack, cookie"],[142,"과학","science"],[143,"관계","relationship"],
+[144,"관광하다","sightsee, tour"],[145,"관심","interest, attention"],
+[146,"광고","advertisement"],[147,"괜찮다","be okay"],
+[148,"괜찮습니다","it's fine"],[149,"교과서","textbook"],
+[150,"교수","professor"],[151,"교실","classroom"],
+[152,"교체","replacement, substitution"],[153,"교통","traffic"],
+[154,"교통사고","traffic accident"],[155,"교회","church"],
+[156,"구","9"],[157,"구경하다","look around, browse"],
+[158,"구두","leather shoes"],[159,"구름","cloud"],[160,"구십","90"],
+[161,"구월","September"],[162,"구하다","seek, find, save"],
+[163,"국","soup"],[164,"국내","domestic"],[165,"국립","national"],
+[166,"국수","noodle"],[167,"국어","Korean language"],
+[168,"국적","nationality"],[169,"국제","international"],
+[170,"군인","soldier"],[171,"굽다","bake, grill"],
+[172,"권","(counter for books)"],[173,"귀","ear"],
+[174,"귀엽다","cute"],[175,"규칙","rule"],
+[176,"귤","mandarin orange"],[177,"그","that, he, it"],
+[178,"그거","that (colloquial)"],[179,"그것","that thing"],
+[180,"그곳","that place"],[181,"그날","that day"],
+[182,"그냥","just, as is"],[183,"그동안","in the meantime, so far"],
+[184,"그들","they"],[185,"그때","at that time"],
+[186,"그래","yes, yeah"],[187,"그래서","so, therefore"],
+[188,"그램","gram"],[189,"그러나","but, however"],
+[190,"그러니까","so, therefore"],[191,"그러면","then, in that case"],
+[192,"그런","such, that kind of"],[193,"그런데","but, by the way"],
+[194,"그럼","well, then"],[195,"그렇게","like that, so"],
+[196,"그렇구나","I see"],[197,"그렇다","yes, that's right"],
+[198,"그렇습니다","that's right"],[199,"그렇지만","but, nevertheless"],
+[200,"그릇","bowl, dish, container"],
+[201,"그리고","and"],[202,"그리다","draw"],
+[203,"그림","picture, drawing, painting"],[204,"그만","stop, that's enough"],
+[205,"그분","that person (honorific)"],[206,"그저께","day before yesterday"],
+[207,"그중","among them"],[208,"그쪽","that side, over there"],
+[209,"그치다","stop, cease"],[210,"극장","theater, cinema"],
+[211,"근처","nearby, neighborhood"],[212,"글","writing, text, post"],
+[213,"글쎄요","hmm, I'm not sure"],[214,"금방","soon, just now"],
+[215,"금연","no smoking"],[216,"금요일","Friday"],
+[217,"금주","no alcohol"],[218,"급","class, rank, grade"],
+[219,"급하다","urgent"],[220,"기간","period, duration"],
+[221,"기다리다","wait"],[222,"기르다","raise, grow, cultivate"],
+[223,"기름","oil"],[224,"기분","feeling, mood"],
+[225,"기뻐하다","be glad, rejoice"],[226,"기쁘다","happy, joyful"],
+[227,"기사","article; driver; engineer"],[228,"기숙사","dormitory"],
+[229,"기억하다","remember"],[230,"기온","temperature"],
+[231,"기자","reporter, journalist"],[232,"기차","train"],
+[233,"기침","cough"],[234,"기타","other; guitar"],
+[235,"긴장되다","be nervous, tense"],[236,"길","road, way, street"],
+[237,"길다","long"],[238,"김","seaweed"],
+[239,"김밥","kimbap"],[240,"김치","kimchi"],
+[241,"김치찌개","kimchi stew"],[242,"김포공항","Gimpo Airport"],
+[243,"까만색","black color"],[244,"까맣다","black"],
+[245,"깎다","cut, shave, peel"],[246,"깜짝","startled, surprised"],
+[247,"깨끗하다","clean"],[248,"깨다","wake up; break, crack"],
+[249,"깨지다","break, shatter"],[250,"꺼내다","take out"],
+[251,"껌","chewing gum"],[252,"꼭","definitely, absolutely"],
+[253,"꽃","flower"],[254,"꽃집","florist shop"],
+[255,"꾸다","dream"],[256,"꿈","dream"],
+[257,"끄다","turn off, extinguish"],[258,"끓이다","boil"],
+[259,"끝","end"],[260,"끝나다","finish, end"],
+[261,"끝내다","finish, complete"],[262,"끼다","put on; plug in; fog rolls in"],
+[263,"나","I, me"],[264,"나가다","go out"],
+[265,"나누다","share, divide"],[266,"나다","come out, occur"],
+[267,"나라","country"],[268,"나무","tree"],
+[269,"나빠지다","get worse, deteriorate"],[270,"나쁘다","bad"],
+[271,"나오다","come out, appear"],[272,"나이","age"],
+[273,"나중","later, after"],[274,"나타나다","appear, show up"],
+[275,"나흘","four days"],[276,"낚시","fishing"],
+[277,"날","day"],[278,"날씨","weather"],
+[279,"날짜","date"],[280,"남","man; south"],
+[281,"남기다","leave (behind)"],[282,"남녀","men and women"],
+[283,"남대문시장","Namdaemun Market"],[284,"남동생","younger brother"],
+[285,"남미","South America"],[286,"남북","north and south"],
+[287,"남자","man"],[288,"남쪽","south"],
+[289,"남편","husband"],[290,"남학생","male student"],
+[291,"낮","daytime, noon"],[292,"낮다","low"],
+[293,"내","my"],[294,"내가","I (subject)"],
+[295,"내과","internal medicine department"],[296,"내년","next year"],
+[297,"내다","pay; put out"],[298,"내려가다","go down"],
+[299,"내려오다","come down"],[300,"내리다","get off; go down"],
+[301,"내용","content"],[302,"내일","tomorrow"],
+[303,"냄비","pot"],[304,"냄새","smell"],
+[305,"냉면","cold noodle soup"],[306,"냉장고","refrigerator"],
+[307,"너","you"],[308,"너무","too, very"],
+[309,"넓다","wide, spacious"],[310,"넘다","exceed, cross over"],
+[311,"넘어지다","fall down"],[312,"넣다","put in"],
+[313,"네","yes; 4"],[314,"넥타이","necktie"],
+[315,"넷","4"],[316,"넷째","fourth"],
+[317,"년","year"],[318,"노란색","yellow color"],
+[319,"노랗다","yellow"],[320,"노래","song"],
+[321,"노래방","karaoke room"],[322,"노래하다","sing"],
+[323,"노력하다","make an effort, strive"],[324,"노트","note, notebook"],
+[325,"녹색","green"],[326,"녹차","green tea"],
+[327,"놀다","play"],[328,"놀라다","be surprised"],
+[329,"농구","basketball"],[330,"높다","high, tall"],
+[331,"놓다","put, place"],[332,"누가","who (subject)"],
+[333,"누구","who"],[334,"누나","older sister (for males)"],
+[335,"누르다","press, push"],[336,"눈","eye; snow"],
+[337,"눈물","tear"],[338,"눈사람","snowman"],
+[339,"눈싸움","snowball fight"],[340,"눕다","lie down"],
+[341,"뉴스","news"],[342,"뉴욕","New York"],
+[343,"느끼다","feel"],[344,"느낌","feeling, sense"],
+[345,"느리다","slow"],[346,"늘","always"],
+[347,"늘다","increase, grow"],[348,"능력","ability"],
+[349,"늦다","late"],[350,"늦잠","sleeping in late"],
+[351,"님","honorific name suffix"],[352,"다","all, entirely"],
+[353,"다녀오다","go and come back"],[354,"다니다","go to; commute"],
+[355,"다르다","different"],[356,"다른","other, another, different"],
+[357,"다리","leg; bridge"],[358,"다섯","5"],
+[359,"다시","again"],[360,"다음","next"],
+[361,"다음달","next month"],[362,"다음주","next week"],
+[363,"다음해","next year"],[364,"다이어트","diet"],
+[365,"다치다","get hurt, injured"],[366,"닦다","clean, wipe, polish"],
+[367,"단어","word, vocabulary"],[368,"단점","disadvantage, weakness"],
+[369,"닫다","close (door)"],[370,"닫히다","be closed"],
+[371,"달","month; moon"],[372,"달걀","egg"],
+[373,"달다","sweet"],[374,"달러","dollar"],
+[375,"달력","calendar"],[376,"달리다","run"],
+[377,"닭","chicken"],[378,"닭고기","chicken meat"],
+[379,"닮다","resemble, look like"],[380,"담그다","soak, pickle, dip"],
+[381,"담배","cigarette, tobacco"],[382,"답장","reply, response letter"],
+[383,"당근","carrot"],[384,"당신","you (formal)"],
+[385,"대","large; versus"],[386,"대답","answer, response"],
+[387,"대답하다","answer, reply"],[388,"대부분","most, mostly"],
+[389,"대사관","embassy"],[390,"대학","university, college"],
+[391,"대학교","university"],[392,"대학생","university student"],
+[393,"대학원","graduate school"],[394,"대학원생","graduate student"],
+[395,"대한민국","Republic of Korea"],[396,"대화","conversation, dialogue"],
+[397,"대회","competition, contest"],[398,"댁","house (honorific)"],
+[399,"더","more"],[400,"더럽다","dirty"],
+[401,"더운물","hot water"],[402,"덕분","thanks to"],
+[403,"덥다","hot (weather)"],[404,"덮다","cover"],
+[405,"데리다","bring along, take (someone)"],[406,"데이트","date (romantic)"],
+[407,"도로","road"],[408,"도서관","library"],
+[409,"도시","city"],[410,"도와주다","help"],
+[411,"도움","help, assistance"],[412,"도착","arrival"],
+[413,"도착하다","arrive"],[414,"도쿄","Tokyo"],
+[415,"독서","reading (books)"],[416,"독서실","reading room, study room"],
+[417,"독서하다","read books"],[418,"독일","Germany"],
+[419,"돈","money"],[420,"돌아가다","return, go back"],
+[421,"돌아오다","come back, return"],[422,"돕다","help"],
+[423,"동네","neighborhood, local area"],[424,"동대문시장","Dongdaemun Market"],
+[425,"동물","animal"],[426,"동생","younger sibling"],
+[427,"동아리","club, student group"],[428,"동안","during, for (time)"],
+[429,"동양","the East, Orient"],[430,"동전","coin"],
+[431,"동쪽","east"],[432,"돼지","pig"],
+[433,"돼지고기","pork"],[434,"되다","become"],
+[435,"된장","soybean paste"],[436,"된장국","soybean paste soup"],
+[437,"된장찌개","soybean paste stew"],[438,"두","two"],
+[439,"두껍다","thick"],[440,"두다","put, place, leave"],
+[441,"두부","tofu"],[442,"두부찌개","tofu stew"],
+[443,"둘","2"],[444,"둘째","second"],
+[445,"뒤","back, behind, after"],[446,"뒤쪽","back side"],
+[447,"드라마","drama, TV show"],[448,"드리다","give (honorific)"],
+[449,"드시다","eat, drink (honorific)"],[450,"듣기","listening"],
+[451,"듣다","listen, hear"],[452,"들","field; plural marker"],
+[453,"들다","hold; cost; enter"],[454,"들어가다","enter, go in"],
+[455,"들어오다","come in, enter"],[456,"등","back (body); etc."],
+[457,"등산","hiking, mountain climbing"],[458,"등산복","hiking clothes"],
+[459,"등산화","hiking boots"],[460,"디브이디","DVD"],
+[461,"디자인","design"],[462,"따뜻하다","warm"],
+[463,"따라가다","follow (going)"],[464,"따라오다","follow (coming)"],
+[465,"따로","separately"],[466,"따르다","follow, pour"],
+[467,"딸","daughter"],[468,"딸기","strawberry"],
+[469,"땀","sweat"],[470,"때","time, occasion"],
+[471,"때문","because of, due to"],[472,"떠나다","leave, depart"],
+[473,"떠들다","make noise, chatter"],[474,"떡","rice cake"],
+[475,"떡국","rice cake soup"],[476,"떡볶이","tteokbokki"],
+[477,"떨어지다","fall, drop"],[478,"또","also, again"],
+[479,"또는","or"],[480,"똑같다","exactly the same"],
+[481,"똑바로","straight, properly"],[482,"뛰다","run, jump"],
+[483,"뜨겁다","hot (to touch)"],[484,"뜨다","rise; open (eyes)"],
+[485,"뜻","meaning"],[486,"라디오","radio"],
+[487,"라면","ramen noodles"],[488,"러시아","Russia"],
+[489,"로션","lotion"],[490,"마늘","garlic"],
+[491,"마르다","dry; be thin"],[492,"마리","(counter for animals)"],
+[493,"마시다","drink"],[494,"마음","mind, heart"],
+[495,"마지막","last, final"],[496,"마치다","finish, complete"],
+[497,"마흔","40"],[498,"막히다","be blocked, congested"],
+[499,"만","only; 10,000"],[500,"만나다","meet"],
+[501,"만두","dumpling"],[502,"만들다","make, create"],
+[503,"만일","if"],[504,"만지다","touch"],
+[505,"만화","comic, cartoon"],[506,"많다","many, much"],
+[507,"많이","a lot, much"],[508,"말","words, speech; horse"],
+[509,"말씀","words (honorific)"],[510,"말씀하다","speak (honorific)"],
+[511,"말하기","speaking"],[512,"말하다","say, speak"],
+[513,"맑다","clear, fair (weather)"],[514,"맛","taste, flavor"],
+[515,"맛없다","tasteless, not delicious"],[516,"맛있다","delicious, tasty"],
+[517,"맞다","correct, right; fit"],[518,"맞습니다","that's right"],
+[519,"맞아요","that's right"],[520,"맞은편","the opposite side"],
+[521,"매다","tie"],[522,"매우","very, extremely"],
+[523,"매일","every day"],[524,"매주","every week"],
+[525,"맥주","beer"],[526,"맵다","spicy, hot"],
+[527,"머리","head; hair"],[528,"먹다","eat"],
+[529,"먼저","first, before others"],[530,"멀다","far, distant"],
+[531,"멋있다","cool, stylish"],[532,"메뉴","menu"],
+[533,"메다","carry on shoulder"],[534,"메모","memo, note"],
+[535,"메시지","message"],[536,"멕시코","Mexico"],
+[537,"며칠","a few days; what date"],[538,"면도","shaving"],
+[539,"명","(counter for people)"],[540,"명절","traditional holiday"],
+[541,"몇","how many; several"],[542,"모두","all, everyone"],
+[543,"모레","day after tomorrow"],[544,"모르겠습니다","I don't know"],
+[545,"모르다","not know"],[546,"모시다","serve, accompany (honorific)"],
+[547,"모양","shape, form"],[548,"모으다","collect, gather"],
+[549,"모이다","gather, assemble"],[550,"모임","gathering, meeting"],
+[551,"모자","hat"],[552,"목","neck, throat"],
+[553,"목걸이","necklace"],[554,"목소리","voice"],
+[555,"목요일","Thursday"],[556,"목욕","bath"],
+[557,"목욕하다","take a bath"],[558,"목적","purpose, goal"],
+[559,"몸","body"],[560,"몸살","body aches"],
+[561,"못하다","cannot do"],[562,"몽골","Mongolia"],
+[563,"무","radish"],[564,"무겁다","heavy"],
+[565,"무궁화","rose of Sharon"],[566,"무료","free, no charge"],
+[567,"무릎","knee"],[568,"무리","group; unreasonable"],
+[569,"무섭다","scary, frightening"],[570,"무슨","what kind of"],
+[571,"무엇","what"],[572,"무엇이","what (subject)"],
+[573,"무역","trade, commerce"],[574,"무용","dance (art)"],
+[575,"무척","very, quite"],[576,"문","door"],
+[577,"문구점","stationery store"],[578,"문장","sentence"],
+[579,"문제","problem, question"],[580,"문화","culture"],
+[581,"묻다","ask; bury"],[582,"물","water"],
+[583,"물건","thing, item, object"],[584,"물론","of course"],
+[585,"물어보다","ask"],[586,"뭐","what"],
+[587,"미국","USA"],[588,"미래","future"],
+[589,"미리","in advance, beforehand"],[590,"미술","fine arts"],
+[591,"미술관","art museum, art gallery"],[592,"미안하다","be sorry"],
+[593,"미안합니다","I'm sorry"],[594,"미용실","hair salon, beauty salon"],
+[595,"미터","meter"],[596,"민속촌","folk village"],
+[597,"밀가루","flour"],[598,"밀리다","be pushed; fall behind"],
+[599,"밑","bottom, below"],[600,"바꾸다","change, switch"],
+[601,"바뀌다","be changed"],[602,"바나나","banana"],
+[603,"바다","sea, ocean"],[604,"바닷가","beach, seaside"],
+[605,"바라다","wish, hope"],[606,"바람","wind"],
+[607,"바로","right, immediately, directly"],[608,"바르다","apply; correct"],
+[609,"바쁘다","busy"],[610,"바이올린","violin"],
+[611,"바지","pants, trousers"],[612,"박물관","museum"],
+[613,"박수","applause, clapping"],[614,"밖","outside"],
+[615,"반","half; class group"],[616,"반갑다","glad to meet"],
+[617,"반갑습니다","nice to meet you"],[618,"반년","half a year"],
+[619,"반달","half moon"],[620,"반바지","shorts"],
+[621,"반지","ring"],[622,"반찬","side dish"],
+[623,"받다","receive, get"],[624,"발","foot"],
+[625,"발가락","toe"],[626,"발음","pronunciation"],
+[627,"발전","development, progress"],[628,"발표","presentation, announcement"],
+[629,"밝다","bright"],[630,"밤","night; chestnut"],
+[631,"밥","rice; meal"],[632,"방","room"],
+[633,"방법","method, way"],[634,"방송","broadcast"],
+[635,"방송국","broadcasting station"],[636,"방학","school vacation"],
+[637,"배","stomach; ship; pear"],[638,"배고프다","be hungry"],
+[639,"배구","volleyball"],[640,"배달","delivery"],
+[641,"배부르다","be full (after eating)"],[642,"배우","actor, actress"],
+[643,"배우다","learn"],[644,"배탈","stomach upset, food poisoning"],
+[645,"백","100"],[646,"백화점","department store"],
+[647,"버리다","throw away, discard"],[648,"버스","bus"],
+[649,"번","(counter for times)"],[650,"번호","number"],
+[651,"벌다","earn money"],[652,"벌써","already"],
+[653,"벗다","take off (clothes)"],[654,"벚꽃","cherry blossom"],
+[655,"베이징","Beijing"],[656,"베트남","Vietnam"],
+[657,"벽","wall"],[658,"변호사","lawyer"],
+[659,"별","star"],[660,"별로","not really, not much"],
+[661,"병","illness; bottle"],[662,"병원","hospital"],
+[663,"보내다","send; spend (time)"],[664,"보다","see, watch; compare"],
+[665,"보도","report; sidewalk"],[666,"보이다","show; appear, look"],
+[667,"보통","usually, ordinary, average"],[668,"복숭아","peach"],
+[669,"복잡하다","complicated, crowded"],[670,"볶다","stir-fry"],
+[671,"볶음밥","fried rice"],[672,"볼펜","ballpoint pen"],
+[673,"봄","spring"],[674,"봉지","bag (plastic or paper)"],
+[675,"봉투","envelope; bag"],[676,"뵙다","meet (humble form)"],
+[677,"부동산","real estate"],[678,"부드럽다","soft, gentle"],
+[679,"부르다","call; sing"],[680,"부모","parents"],
+[681,"부부","married couple"],[682,"부산","Busan"],
+[683,"부업","side job"],[684,"부엌","kitchen"],
+[685,"부인","wife; Mrs."],[686,"부장","department head, manager"],
+[687,"부지런하다","diligent, hardworking"],[688,"부치다","fry; send"],
+[689,"부탁","request, favor"],[690,"부탁하다","ask a favor"],
+[691,"북쪽","north"],[692,"분","minute; person (honorific counter)"],
+[693,"분위기","atmosphere, mood"],[694,"불","fire; light"],
+[695,"불고기","bulgogi (grilled meat)"],[696,"불다","blow"],
+[697,"불편하다","uncomfortable, inconvenient"],[698,"붓다","pour"],
+[699,"붙다","stick; pass (a test)"],[700,"붙이다","attach, paste, stick"],
+[701,"브라질","Brazil"],[702,"블라우스","blouse"],
+[703,"비","rain"],[704,"비누","soap"],
+[705,"비디오","video"],[706,"비밀","secret"],
+[707,"비빔밥","bibimbap (mixed rice)"],[708,"비슷하다","similar"],
+[709,"비싸다","expensive"],[710,"비행기","airplane"],
+[711,"비행장","airfield, airport"],[712,"빌딩","building (tall)"],
+[713,"빌리다","borrow; lend"],[714,"빠르다","fast, quick"],
+[715,"빨간색","red color"],[716,"빨갛다","red"],
+[717,"빨다","wash (laundry); suck"],[718,"빨래","laundry"],
+[719,"빨리","quickly, fast"],[720,"빵","bread"],
+[721,"빵집","bakery"],[722,"빼다","remove, subtract, pull out"],
+[723,"뿐","only, just"],[724,"사","4"],
+[725,"사거리","four-way intersection"],[726,"사계절","four seasons"],
+[727,"사고","accident"],[728,"사과","apple; apology"],
+[729,"사다","buy"],[730,"사람","person, human"],
+[731,"사랑","love"],[732,"사랑하다","love"],
+[733,"사례","case, example"],[734,"사무실","office"],
+[735,"사물","object, thing"],[736,"사십","40"],
+[737,"사업가","businessman, entrepreneur"],[738,"사용하다","use"],
+[739,"사원","employee; temple"],[740,"사월","April"],
+[741,"사이","between, among; relationship"],[742,"사이다","cider"],
+[743,"사이즈","size"],[744,"사인하다","sign; give autograph"],
+[745,"사장","CEO, boss"],[746,"사전","dictionary"],
+[747,"사진","photo, picture"],[748,"사진기","camera"],
+[749,"사촌","cousin"],[750,"사탕","candy"],
+[751,"사흘","3 days"],[752,"산","mountain"],
+[753,"산책","stroll, walk"],[754,"살","age; flesh"],
+[755,"살다","live"],[756,"삼","3"],
+[757,"삼거리","three-way intersection"],[758,"삼계탕","samgyetang (ginseng chicken soup)"],
+[759,"삼십","30"],[760,"삼월","March"],
+[761,"삼촌","uncle (father's brother)"],[762,"상관","concern, relation"],
+[763,"상자","box"],[764,"상처","wound, injury, scratch"],
+[765,"상품","product, goods"],[766,"새","bird; new"],
+[767,"새로","newly"],[768,"새벽","early morning, dawn"],
+[769,"새우","shrimp"],[770,"색","color"],
+[771,"색깔","color"],[772,"샌드위치","sandwich"],
+[773,"생각","thought, idea"],[774,"생각되다","seem, be thought"],
+[775,"생각하다","think"],[776,"생기다","arise, appear, form"],
+[777,"생선","fish (as food)"],[778,"생신","birthday (honorific)"],
+[779,"생일","birthday"],[780,"생활","life, living, daily life"],
+[781,"샤워하다","take a shower"],[782,"샴푸","shampoo"],
+[783,"서다","stand"],[784,"서로","each other, mutually"],
+[785,"서류","document, paperwork"],[786,"서른","30"],
+[787,"서비스","service"],[788,"서양","the West, Occident"],
+[789,"서울","Seoul"],[790,"서울역","Seoul Station"],
+[791,"서점","bookstore"],[792,"서쪽","west"],
+[793,"선물","gift, present"],[794,"선배","senior, upperclassman"],
+[795,"선생님","teacher"],[796,"선수","player, athlete"],
+[797,"선택하다","choose, select"],[798,"선풍기","electric fan"],
+[799,"설거지","washing dishes"],[800,"설날","Lunar New Year"],
+[801,"설렁탕","seolleongtang (bone broth soup)"],[802,"설명","explanation"],
+[803,"설명하다","explain"],[804,"설악산","Mt. Seorak"],
+[805,"설탕","sugar"],[806,"섬","island"],
+[807,"성","last name; castle"],[808,"성격","personality, character"],
+[809,"성함","name (honorific)"],[810,"세계","world"],
+[811,"세수하다","wash face"],[812,"세우다","set up, build, establish"],
+[813,"세일하다","have a sale"],[814,"세탁기","washing machine"],
+[815,"세탁소","laundromat, dry cleaners"],[816,"센터","center"],
+[817,"센티미터","centimeter"],[818,"셋","3"],
+[819,"셋째","third"],[820,"소","cow; small"],
+[821,"소개","introduction"],[822,"소개하다","introduce"],
+[823,"소고기","beef"],[824,"소금","salt"],
+[825,"소리","sound, voice, noise"],[826,"소설","novel"],
+[827,"소설가","novelist"],[828,"소식","news, word"],
+[829,"소파","sofa"],[830,"소포","parcel, package"],
+[831,"소풍","picnic"],[832,"소화제","digestive medicine"],
+[833,"속","inside, interior"],[834,"손","hand"],
+[835,"손가락","finger"],[836,"손님","guest, customer"],
+[837,"손수건","handkerchief"],[838,"송이","bunch, cluster"],
+[839,"쇼핑","shopping"],[840,"수건","towel"],
+[841,"수도","capital city; water supply"],[842,"수돗물","tap water"],
+[843,"수박","watermelon"],[844,"수술하다","have surgery, operate"],
+[845,"수업","class, lesson"],[846,"수영","swimming"],
+[847,"수영복","swimsuit"],[848,"수영장","swimming pool"],
+[849,"수요일","Wednesday"],[850,"수저","spoon and chopsticks set"],
+[851,"수첩","pocket notebook"],[852,"수학","mathematics"],
+[853,"숙제","homework"],[854,"순서","order, sequence, turn"],
+[855,"숟가락","spoon"],[856,"술","alcohol, liquor"],
+[857,"쉬다","rest"],[858,"쉰","50"],
+[859,"쉽다","easy"],[860,"슈퍼마켓","supermarket"],
+[861,"스물","20"],[862,"스웨터","sweater"],
+[863,"스케이트","skate"],[864,"스키","ski"],
+[865,"스키장","ski resort"],[866,"스타","star (celebrity)"],
+[867,"스타킹","stockings, tights"],[868,"스트레스","stress"],
+[869,"스페인어","Spanish language"],[870,"스포츠","sports"],
+[871,"슬퍼하다","feel sad"],[872,"슬프다","sad"],
+[873,"습관","habit"],[874,"시","city; time; poem"],
+[875,"시간","time, hour"],[876,"시간표","timetable, schedule"],
+[877,"시계","clock, watch"],[878,"시골","countryside, rural area"],
+[879,"시끄럽다","noisy, loud"],[880,"시내","downtown, city center"],
+[881,"시다","sour"],[882,"시디","CD"],
+[883,"시민","citizen"],[884,"시설","facility"],
+[885,"시외","outskirts, suburbs"],[886,"시원하다","cool, refreshing"],
+[887,"시월","October"],[888,"시작","start, beginning"],
+[889,"시작되다","begin, start"],[890,"시작하다","start, begin"],
+[891,"시장","market"],[892,"시청","city hall"],
+[893,"시키다","order food; make someone do"],[894,"시험","exam, test"],
+[895,"식당","restaurant"],[896,"식사","meal"],
+[897,"식탁","dining table"],[898,"신","new; god"],
+[899,"신다","put on (shoes)"],[900,"신문","newspaper"],
+[901,"신발","shoes"],[902,"신청서","application form"],
+[903,"신청하다","apply, register"],[904,"실례","excuse me"],
+[905,"실례하다","excuse oneself"],[906,"실수","mistake"],
+[907,"싫다","dislike"],[908,"싫어하다","hate, dislike"],
+[909,"심하다","severe, extreme"],[910,"십","10"],
+[911,"십이월","December"],[912,"십일월","November"],
+[913,"싱겁다","bland, not salty"],[914,"싶다","want to"],
+[915,"싸다","cheap; wrap"],[916,"싸우다","fight, argue"],
+[917,"쌀","uncooked rice"],[918,"쌀밥","cooked rice"],
+[919,"쌓이다","accumulate, pile up"],[920,"썰다","slice, chop"],
+[921,"쓰기","writing"],[922,"쓰다","write; use; wear (hat)"],
+[923,"쓰레기","garbage, trash"],[924,"쓰이다","be used, be written"],
+[925,"씨","Mr./Ms.; seed"],[926,"씩","each, per"],
+[927,"씹다","chew"],[928,"씻다","wash"],
+[929,"아가씨","young woman, miss"],[930,"아기","baby"],
+[931,"아까","a while ago, earlier"],[932,"아내","wife"],
+[933,"아뇨","no"],[934,"아니다","not, no"],
+[935,"아니오","no"],[936,"아니요","no"],
+[937,"아들","son"],[938,"아랍어","Arabic"],
+[939,"아래","below, under"],[940,"아름답다","beautiful"],
+[941,"아마","maybe, perhaps"],[942,"아무","any"],
+[943,"아버님","father (honorific)"],[944,"아버지","father"],
+[945,"아빠","dad"],[946,"아시아","Asia"],
+[947,"아이","child"],[948,"아이스크림","ice cream"],
+[949,"아저씨","middle-aged man, mister"],[950,"아주","very, quite"],
+[951,"아주머니","middle-aged woman, ma'am"],[952,"아줄마","ma'am, auntie (casual)"],
+[953,"아직","yet, still"],[954,"아침","morning; breakfast"],
+[955,"아침밥","breakfast"],[956,"아침식사","breakfast meal"],
+[957,"아파트","apartment"],[958,"아프다","hurt, be sick"],
+[959,"아프리카","Africa"],[960,"아홉","9"],
+[961,"아흔","90"],[962,"악기","musical instrument"],
+[963,"안","inside; not"],[964,"안경","glasses, spectacles"],
+[965,"안내하다","guide, direct"],[966,"안녕하세요","hello, hi"],
+[967,"안녕하십니까","hello (formal)"],[968,"안다","hug, embrace"],
+[969,"안전하다","safe"],[970,"앉다","sit"],
+[971,"알다","know"],[972,"알리다","inform, notify"],
+[973,"알맞다","suitable, appropriate"],[974,"알았습니다","I understand, I see"],
+[975,"앞","front, ahead"],[976,"애","child (colloquial)"],
+[977,"액세서리","accessory"],[978,"야구","baseball"],
+[979,"야채","vegetables"],[980,"약","medicine; about, approximately"],
+[981,"약간","a little, slightly"],[982,"약국","pharmacy"],
+[983,"약사","pharmacist"],[984,"약속","promise, appointment"],
+[985,"얇다","thin"],[986,"양","amount; sheep"],
+[987,"양말","socks"],[988,"양복","suit (clothing)"],
+[989,"양식","western-style food; form"],[990,"양파","onion"],
+[991,"얘기하다","chat, talk (casual)"],[992,"어깨","shoulder"],
+[993,"어느","which, some"],[994,"어둡다","dark"],
+[995,"어디","where"],[996,"어떤","what kind of, some"],
+[997,"어떻게","how"],[998,"어떻다","how is it"],
+[999,"어떻습니까","how is it (formal)"],[1000,"어렵다","difficult"],
+[1001,"어른","adult"],[1002,"어리다","young (age)"],
+[1003,"어린이","child"],[1004,"어머","oh, my goodness"],
+[1005,"어머니","mother"],[1006,"어머님","mother (honorific)"],
+[1007,"어서","please; hurry, come on in"],[1008,"어울리다","suit, match, look good on"],
+[1009,"어저께","yesterday"],[1010,"어제","yesterday"],
+[1011,"어젯밤","last night"],[1012,"언니","older sister (for females)"],
+[1013,"언제","when"],[1014,"언제나","always, anytime"],
+[1015,"얼굴","face"],[1016,"얼마나","how much, how long"],
+[1017,"얼음","ice"],[1018,"엄마","mom"],
+[1019,"없다","not have; not exist"],[1020,"없이","without"],
+[1021,"에어컨","air conditioner"],[1022,"엔","yen"],
+[1023,"엘리베이터","elevator"],[1024,"여권","passport"],
+[1025,"여기","here"],[1026,"여기저기","here and there"],
+[1027,"여덟","8"],[1028,"여동생","younger sister"],
+[1029,"여든","80"],[1030,"여러","various, several"],
+[1031,"여러가지","various things"],[1032,"여러분","everyone, ladies and gentlemen"],
+[1033,"여름","summer"],[1034,"여보세요","hello (on phone)"],
+[1035,"여섯","6"],[1036,"여자","woman"],
+[1037,"여학생","female student"],[1038,"여행","travel, trip"],
+[1039,"여행사","travel agency"],[1040,"역","station"],
+[1041,"역사","history"],[1042,"연락처","contact information"],
+[1043,"연세","age (honorific)"],[1044,"연습","practice"],
+[1045,"연습하다","practice"],[1046,"연예인","celebrity, entertainer"],
+[1047,"연필","pencil"],[1048,"연휴","long holiday, consecutive days off"],
+[1049,"열","10; fever; heat"],[1050,"열다","open"],
+[1051,"열리다","be opened"],[1052,"열쇠","key"],
+[1053,"열심히","hard, diligently"],[1054,"열차","train"],
+[1055,"엽서","postcard"],[1056,"영","zero; spirit"],
+[1057,"영국","United Kingdom"],[1058,"영상","video, image"],
+[1059,"영어","English language"],[1060,"영어회화","English conversation"],
+[1061,"영하","below zero"],[1062,"영화","movie"],
+[1063,"영화관","movie theater"],[1064,"영화배우","movie actor"],
+[1065,"영화표","movie ticket"],[1066,"옆","side, next to"],
+[1067,"예","yes"],[1068,"예문","example sentence"],
+[1069,"예쁘다","pretty, beautiful"],[1070,"예순","60"],
+[1071,"예약","reservation"],[1072,"옛날","old days, long ago"],
+[1073,"오","5"],[1074,"오늘","today"],
+[1075,"오다","come"],[1076,"오래","for a long time"],
+[1077,"오래간만","long time (no see)"],[1078,"오래간만입니다","long time no see"],
+[1079,"오랜만","long time"],[1080,"오랜만에","after a long time"],
+[1081,"오랫동안","for a long time"],[1082,"오렌지","orange (fruit)"],
+[1083,"오르다","go up, climb"],[1084,"오른쪽","right side"],
+[1085,"오리","duck"],[1086,"오빠","older brother (for females)"],
+[1087,"오십","50"],[1088,"오월","May"],
+[1089,"오이","cucumber"],[1090,"오전","morning, a.m."],
+[1091,"오징어","squid"],[1092,"오후","afternoon, p.m."],
+[1093,"올라가다","go up"],[1094,"올라오다","come up"],
+[1095,"올려놓다","put on top, place on"],[1096,"올림픽","Olympics"],
+[1097,"올해","this year"],[1098,"옮기다","move, transfer, translate"],
+[1099,"옷","clothes"],[1100,"옷가게","clothing store"],
+[1101,"옷장","wardrobe, closet"],[1102,"와이셔츠","dress shirt"],
+[1103,"왜","why"],[1104,"왜냐하면","because"],
+[1105,"외국","foreign country"],[1106,"외국어","foreign language"],
+[1107,"외국인","foreigner"],[1108,"외롭다","lonely"],
+[1109,"외삼촌","maternal uncle"],[1110,"외숙모","maternal aunt"],
+[1111,"외출하다","go out"],[1112,"외할머니","maternal grandmother"],
+[1113,"외할아버지","maternal grandfather"],[1114,"왼쪽","left side"],
+[1115,"요금","fee, fare"],[1116,"요르단","Jordan"],
+[1117,"요리","cooking, cuisine"],[1118,"요일","day of the week"],
+[1119,"요즘","these days, recently"],[1120,"우리","we, our"],
+[1121,"우리나라","our country"],[1122,"우산","umbrella"],
+[1123,"우선","first of all"],[1124,"우유","milk"],
+[1125,"우체국","post office"],[1126,"우표","stamp"],
+[1127,"운동","exercise, sport"],[1128,"운동복","workout clothes, sportswear"],
+[1129,"운동선수","athlete, sportsperson"],[1130,"운동장","sports field, playground"],
+[1131,"운동하다","exercise"],[1132,"운동화","sneakers, athletic shoes"],
+[1133,"운전하다","drive"],[1134,"울다","cry"],
+[1135,"울리다","ring; make cry"],[1136,"움직이다","move"],
+[1137,"웃기다","be funny, make laugh"],[1138,"웃다","laugh, smile"],
+[1139,"원","won (Korean currency)"],[1140,"원피스","one-piece dress"],
+[1141,"원하다","want, wish"],[1142,"월","month"],
+[1143,"월급","monthly salary"],[1144,"월드컵","World Cup"],
+[1145,"월세","monthly rent"],[1146,"월요일","Monday"],
+[1147,"웬일","what's the matter, how come"],[1148,"위","top, above, upper"],
+[1149,"위치","location, position"],[1150,"위하다","for, on behalf of"],
+[1151,"위험하다","dangerous"],[1152,"유럽","Europe"],
+[1153,"유리","glass"],[1154,"유명하다","famous"],
+[1155,"유월","June"],[1156,"유학","studying abroad"],
+[1157,"유학생","international student"],[1158,"유행","trend, fashion"],
+[1159,"육","6"],[1160,"육십","60"],
+[1161,"은행","bank"],[1162,"은행원","bank teller"],
+[1163,"음료수","beverage, soft drink"],[1164,"음반","music album, record"],
+[1165,"음식","food"],[1166,"음악","music"],
+[1167,"음악가","musician"],[1168,"응","yeah (informal)"],
+[1169,"의미","meaning"],[1170,"의사","doctor"],
+[1171,"의자","chair"],[1172,"이","this; tooth; 2"],
+[1173,"이거","this (colloquial)"],[1174,"이것","this thing"],
+[1175,"이곳","this place, here"],[1176,"이따가","later, in a while"],
+[1177,"이런","this kind of, such"],[1178,"이렇게","like this, in this way"],
+[1179,"이렇다","be like this"],[1180,"이름","name"],
+[1181,"이메일","email"],[1182,"이모","maternal aunt"],
+[1183,"이모부","maternal uncle (aunt's husband)"],[1184,"이번","this time"],
+[1185,"이분","this person (honorific)"],[1186,"이사","moving house"],
+[1187,"이상","more than; strange"],[1188,"이상하다","strange, weird"],
+[1189,"이십","20"],[1190,"이야기","story, conversation"],
+[1191,"이야기하다","tell a story, talk"],[1192,"이용","use, utilization"],
+[1193,"이용하다","use, utilize"],[1194,"이월","February"],
+[1195,"이유","reason"],[1196,"이제","now, from now on"],
+[1197,"이집트","Egypt"],[1198,"이쪽","this side, this way"],
+[1199,"이틀","two days"],[1200,"이해","understanding"],
+[1201,"이해하다","understand"],[1202,"인","person (counter suffix)"],
+[1203,"인구","population"],[1204,"인기","popularity"],
+[1205,"인기스타","popular star"],[1206,"인도","India"],
+[1207,"인사","greeting"],[1208,"인사하다","greet"],
+[1209,"인삼","ginseng"],[1210,"인상","impression"],
+[1211,"인천","Incheon"],[1212,"인터넷","internet"],
+[1213,"인터뷰하다","interview"],[1214,"인형","doll"],
+[1215,"일","work; day; 1"],[1216,"일곱","7"],
+[1217,"일기","diary, journal"],[1218,"일기예보","weather forecast"],
+[1219,"일본","Japan"],[1220,"일본드라마","Japanese TV drama"],
+[1221,"일본말","Japanese language"],[1222,"일본사람","Japanese person"],
+[1223,"일본어","Japanese language"],[1224,"일본요리","Japanese food"],
+[1225,"일상생활","everyday life"],[1226,"일식","Japanese cuisine"],
+[1227,"일어나다","get up; happen"],[1228,"일어서다","stand up"],
+[1229,"일요일","Sunday"],[1230,"일월","January"],
+[1231,"일주일","one week"],[1232,"일찍","early"],
+[1233,"일하다","work"],[1234,"일흔","70"],
+[1235,"읽기","reading"],[1236,"읽다","read"],
+[1237,"잃다","lose"],[1238,"잃어버리다","completely lose"],
+[1239,"입","mouth"],[1240,"입구","entrance"],
+[1241,"입다","wear, put on (clothes)"],[1242,"입원하다","be hospitalized"],
+[1243,"입학","school enrollment, admission"],[1244,"있다","have; exist"],
+[1245,"잊다","forget"],[1246,"잊어버리다","completely forget"],
+[1247,"자","ruler; here we go"],[1248,"자기","oneself; darling"],
+[1249,"자다","sleep"],[1250,"자동차","car, automobile"],
+[1251,"자동차회사","car company"],[1252,"자료","data, material"],
+[1253,"자르다","cut"],[1254,"자리","seat, place"],
+[1255,"자신","oneself, confidence"],[1256,"자연","nature"],
+[1257,"자유","freedom"],[1258,"자장면","jajangmyeon (black bean noodles)"],
+[1259,"자전거","bicycle"],[1260,"자주","often, frequently"],
+[1261,"작년","last year"],[1262,"작다","small, little"],
+[1263,"작은아버지","uncle (father's younger brother)"],[1264,"작은어머니","aunt (father's younger brother's wife)"],
+[1265,"잔","glass, cup (counter)"],[1266,"잔치","feast, party"],
+[1267,"잘","well"],[1268,"잘못","mistake; wrongly"],
+[1269,"잘생기다","be handsome"],[1270,"잘하다","do well, be good at"],
+[1271,"잠","sleep"],[1272,"잠깐","for a moment"],
+[1273,"잠시","for a while"],[1274,"잠자다","sleep"],
+[1275,"잡다","catch, grab"],[1276,"잡수시다","eat (honorific)"],
+[1277,"잡지","magazine"],[1278,"장","sheet; chapter (counter)"],
+[1279,"장갑","gloves"],[1280,"장마","rainy season"],
+[1281,"장마철","rainy season period"],[1282,"장미","rose"],
+[1283,"장소","place, location, venue"],[1284,"장점","advantage, strength"],
+[1285,"재료","ingredient, material"],[1286,"재미없다","boring, not fun"],
+[1287,"재미있다","fun, interesting"],[1288,"재킷","jacket"],
+[1289,"저","that; I (humble)"],[1290,"저거","that thing (colloquial)"],
+[1291,"저것","that thing"],[1292,"저곳","over there"],
+[1293,"저기","over there"],[1294,"저녁","evening; dinner"],
+[1295,"저녁식사","dinner"],[1296,"저렇게","like that, in that way"],
+[1297,"저분","that person (honorific)"],[1298,"저쪽","that side, over there"],
+[1299,"저희","we, us (humble)"],[1300,"적","enemy; few"],
+[1301,"적다","few; write down"],[1302,"전","before; all"],
+[1303,"전공","major (academic subject)"],[1304,"전기자동차","electric car"],
+[1305,"전자사전","electronic dictionary"],[1306,"전하다","convey, deliver (message)"],
+[1307,"전혀","not at all"],[1308,"전화","phone call, telephone"],
+[1309,"전화기","telephone"],[1310,"전화번호","phone number"],
+[1311,"절","section; Buddhist temple"],[1312,"절대","never; absolutely"],
+[1313,"젊다","young (for adults)"],[1314,"점","point; dot; store"],
+[1315,"점수","score, grade"],[1316,"점심","lunch"],
+[1317,"점심시간","lunchtime"],[1318,"점심식사","lunch meal"],
+[1319,"점원","store clerk"],[1320,"점퍼","jumper, windbreaker"],
+[1321,"젓가락","chopsticks"],[1322,"정거장","station, stop"],
+[1323,"정도","degree, extent"],[1324,"정류장","bus stop"],
+[1325,"정리하다","organize, tidy up"],[1326,"정말","really, truly"],
+[1327,"정문","main gate, front entrance"],[1328,"정보","information"],
+[1329,"정하다","decide, set, establish"],[1330,"제가","I (humble, subject)"],
+[1331,"제목","title"],[1332,"제일","most, number one"],
+[1333,"제주도","Jeju Island"],[1334,"조금","a little, a bit"],
+[1335,"조사하다","investigate, research"],[1336,"조선","Joseon (historical Korea)"],
+[1337,"조선말","Korean language"],[1338,"조선어","Korean language"],
+[1339,"조심하다","be careful, watch out"],[1340,"조용하다","quiet, silent"],
+[1341,"조용히","quietly"],[1342,"조카","nephew, niece"],
+[1343,"졸업","graduation"],[1344,"졸업하다","graduate"],
+[1345,"좀","a little; please"],[1346,"좀더","a little more"],
+[1347,"좁다","narrow"],[1348,"종로","Jongno (district in Seoul)"],
+[1349,"종류","type, kind"],[1350,"종업원","employee, staff"],
+[1351,"종이","paper"],[1352,"종일","all day"],
+[1353,"좋다","good"],[1354,"좋아하다","like"],
+[1355,"죄송하다","sorry (formal, polite)"],[1356,"주","week"],
+[1357,"주다","give"],[1358,"주로","mainly, mostly"],
+[1359,"주말","weekend"],[1360,"주머니","pocket"],
+[1361,"주무시다","sleep, rest (honorific)"],[1362,"주문하다","order (food or goods)"],
+[1363,"주변","surroundings, around"],[1364,"주부","housewife"],
+[1365,"주사","injection"],[1366,"주소","address"],
+[1367,"주스","juice"],[1368,"주위","around, vicinity"],
+[1369,"주인","owner"],[1370,"주차장","parking lot"],
+[1371,"주차하다","park (a car)"],[1372,"주황색","orange color"],
+[1373,"죽","porridge; bamboo"],[1374,"죽다","die"],
+[1375,"준비","preparation"],[1376,"준비하다","prepare"],
+[1377,"줄","line, rope, string"],[1378,"줄다","decrease, shrink"],
+[1379,"중","middle; during"],[1380,"중국","China"],
+[1381,"중국어","Chinese language"],[1382,"중국집","Chinese restaurant"],
+[1383,"중식","Chinese food, Chinese cuisine"],[1384,"중심","center, core"],
+[1385,"중요","importance"],[1386,"중요하다","important"],
+[1387,"중학교","middle school, junior high"],[1388,"중학생","middle school student"],
+[1389,"즐거워하다","enjoy, be happy"],[1390,"즐겁다","fun, pleasant"],
+[1391,"즐기다","enjoy"],[1392,"증세","symptom, medical condition"],
+[1393,"지각","being late, tardiness"],[1394,"지갑","wallet"],
+[1395,"지금","now"],[1396,"지나다","pass by"],
+[1397,"지난달","last month"],[1398,"지난번","last time"],
+[1399,"지난주","last week"],[1400,"지내다","live, get along, spend time"],
+[1401,"지다","lose; set (sun)"],[1402,"지도","map"],
+[1403,"지방","region; fat"],[1404,"지우개","eraser"],
+[1405,"지키다","protect, keep, guard"],[1406,"지하","underground"],
+[1407,"지하도","underpass"],[1408,"지하철","subway"],
+[1409,"지하철역","subway station"],[1410,"직업","occupation, job"],
+[1411,"직원","employee, staff"],[1412,"직장","workplace"],
+[1413,"직접","directly"],[1414,"진달래","azalea"],
+[1415,"질","quality"],[1416,"질문","question"],
+[1417,"질문하다","ask a question"],[1418,"짐","luggage, load"],
+[1419,"집","house, home"],[1420,"짓다","build, make, create"],
+[1421,"짜다","salty; make a plan"],[1422,"짜리","value (coin denomination)"],
+[1423,"짧다","short"],[1424,"쪽","side, page, direction"],
+[1425,"쯤","about, approximately"],[1426,"찌개","stew, jjigae"],
+[1427,"찍다","take (a photo); stamp"],[1428,"차","car; tea"],
+[1429,"차갑다","cold (to touch)"],[1430,"차다","kick"],
+[1431,"차리다","prepare, set (table)"],[1432,"착하다","good-natured, kind"],
+[1433,"참","really, truly, indeed"],[1434,"창문","window"],
+[1435,"찾다","find, look for; visit"],[1436,"찾아가다","visit, go to see"],
+[1437,"찾아오다","come to visit"],[1438,"채소","vegetable"],
+[1439,"책","book"],[1440,"책방","bookstore"],
+[1441,"책상","desk"],[1442,"책임","responsibility"],
+[1443,"책장","bookshelf"],[1444,"처음","first time, beginning"],
+[1445,"처음 뵙겠습니다","nice to meet you (formal first meeting)"],[1446,"천","1,000"],
+[1447,"천천히","slowly"],[1448,"철","iron; season"],
+[1449,"첫","first"],[1450,"첫째","first, the first"],
+[1451,"청바지","jeans"],[1452,"청소기","vacuum cleaner"],
+[1453,"청소하다","clean, sweep"],[1454,"초","second (time unit)"],
+[1455,"초대하다","invite"],[1456,"초등학교","elementary school"],
+[1457,"초등학생","elementary student"],[1458,"초록색","green color"],
+[1459,"초콜릿","chocolate"],[1460,"촬영하다","film, photograph"],
+[1461,"최고","best, highest"],[1462,"추다","dance"],
+[1463,"추석","Chuseok (harvest festival)"],[1464,"추억","memory, remembrance"],
+[1465,"축구","soccer, football"],[1466,"축제","festival"],
+[1467,"축하","congratulations, celebration"],[1468,"축하하다","celebrate, congratulate"],
+[1469,"축하합니다","congratulations"],[1470,"출구","exit"],
+[1471,"출근하다","go to work"],[1472,"출발","departure"],
+[1473,"출발하다","depart, leave"],[1474,"출장","business trip"],
+[1475,"춤","dance"],[1476,"춤추다","dance"],
+[1477,"춥다","cold (weather)"],[1478,"취미","hobby"],
+[1479,"취소하다","cancel"],[1480,"취직하다","get a job"],
+[1481,"층","floor, level, layer"],[1482,"치과","dental clinic, dentist"],
+[1483,"치료하다","treat, cure"],[1484,"치마","skirt"],
+[1485,"치약","toothpaste"],[1486,"친구","friend"],
+[1487,"친절하다","kind, friendly"],[1488,"친척","relative"],
+[1489,"친하다","close, intimate"],[1490,"칠","7"],
+[1491,"칠십","70"],[1492,"칠월","July"],
+[1493,"칠판","blackboard"],[1494,"침대","bed"],
+[1495,"칫솔","toothbrush"],[1496,"카드","card"],
+[1497,"카레","curry"],[1498,"카메라","camera"],
+[1499,"카페","cafe, coffee shop"],[1500,"칼","knife"],
+[1501,"캐나다","Canada"],[1502,"커피","coffee"],
+[1503,"커피숍","coffee shop"],[1504,"컴퓨터","computer"],
+[1505,"컵","cup"],[1506,"케이크","cake"],
+[1507,"켜다","turn on (light, power)"],[1508,"코","nose"],
+[1509,"코트","coat"],[1510,"코피","nosebleed"],
+[1511,"콜라","cola, coke"],[1512,"콧노래","humming"],
+[1513,"콧물","runny nose"],[1514,"콩","bean, soy"],
+[1515,"크기","size"],[1516,"크다","big, large"],
+[1517,"크리스마스","Christmas"],[1518,"큰아버지","uncle (father's older brother)"],
+[1519,"큰어머니","aunt (father's older brother's wife)"],[1520,"키","height; key"],
+[1521,"킬로그램","kilogram"],[1522,"킬로미터","kilometer"],
+[1523,"타다","ride, get on"],[1524,"타월","towel"],
+[1525,"탁구","table tennis"],[1526,"태국","Thailand"],
+[1527,"태권도","Taekwondo"],[1528,"태어나다","be born"],
+[1529,"태풍","typhoon"],[1530,"택시","taxi"],
+[1531,"탤런트","TV actor, entertainer"],[1532,"터미널","terminal"],
+[1533,"테니스","tennis"],[1534,"테이블","table"],
+[1535,"텔레비전","television"],[1536,"토마토","tomato"],
+[1537,"토요일","Saturday"],[1538,"통","container, barrel"],
+[1539,"통장","bank account book, passbook"],[1540,"통하다","pass through, connect"],
+[1541,"퇴근하다","leave work, clock off"],[1542,"특별히","especially, particularly"],
+[1543,"특징","characteristic, feature"],[1544,"특히","especially"],
+[1545,"틀다","turn on (a switch)"],[1546,"틀리다","wrong, incorrect"],
+[1547,"티셔츠","t-shirt"],[1548,"팀","team"],
+[1549,"파","green onion"],[1550,"파란색","blue color"],
+[1551,"파랗다","blue"],[1552,"파티","party"],
+[1553,"팔","8; arm"],[1554,"팔다","sell"],
+[1555,"팔리다","be sold"],[1556,"팔십","80"],
+[1557,"팔월","August"],[1558,"패션","fashion"],
+[1559,"퍼센트","percent"],[1560,"페이지","page"],
+[1561,"펜","pen"],[1562,"펴다","spread, stretch, open"],
+[1563,"편","side; episode"],[1564,"편지","letter"],
+[1565,"편하다","comfortable, convenient"],[1566,"평양","Pyongyang"],
+[1567,"평일","weekday"],[1568,"포도","grape"],
+[1569,"포장","packing, wrapping"],[1570,"표","ticket; table"],
+[1571,"표현","expression"],[1572,"푹","deeply, fully"],
+[1573,"풀","grass; pool; glue"],[1574,"풀다","solve; untie"],
+[1575,"프랑스","France"],[1576,"프로그램","program"],
+[1577,"프린트","print"],[1578,"피","blood"],
+[1579,"피곤하다","tired, exhausted"],[1580,"피다","bloom, blossom"],
+[1581,"피아노","piano"],[1582,"피우다","smoke; grow, bloom"],
+[1583,"피자","pizza"],[1584,"필름","film"],
+[1585,"필요","necessity, need"],[1586,"필요하다","need, be necessary"],
+[1587,"필통","pencil case"],[1588,"하나","1, one"],
+[1589,"하늘","sky"],[1590,"하늘색","sky blue color"],
+[1591,"하다","do; say"],[1592,"하루","one day"],
+[1593,"하숙","lodging, boarding"],[1594,"하숙집","boarding house"],
+[1595,"하얀색","white color"],[1596,"하얗다","white"],
+[1597,"하지만","but, however"],[1598,"학","crane (bird)"],
+[1599,"학교","school"],[1600,"학기","semester"],
+[1601,"학년","school year, grade"],[1602,"학생","student"],
+[1603,"학생증","student ID card"],[1604,"학원","academy, cram school"],
+[1605,"한","one; Korean"],[1606,"한강","Han River"],
+[1607,"한국","Korea"],[1608,"한국드라마","Korean drama"],
+[1609,"한국말","Korean language"],[1610,"한국사람","Korean person"],
+[1611,"한국어","Korean language"],[1612,"한국요리","Korean cuisine"],
+[1613,"한글","Hangul (Korean alphabet)"],[1614,"한번","once, one time"],
+[1615,"한복","hanbok (traditional Korean clothes)"],[1616,"한식","Korean food, Korean cuisine"],
+[1617,"한자","Chinese character"],[1618,"할머니","grandmother"],
+[1619,"할아버지","grandfather"],[1620,"할인","discount, sale"],
+[1621,"함께","together"],[1622,"합격","pass (an exam)"],
+[1623,"항상","always"],[1624,"해","year; sun"],
+[1625,"해외","overseas"],[1626,"해외여행","overseas trip"],
+[1627,"핸드폰","cell phone, mobile phone"],[1628,"햄버거","hamburger"],
+[1629,"햇빛","sunlight, sunshine"],[1630,"행복","happiness"],
+[1631,"행복하다","happy"],[1632,"행사","event, function"],
+[1633,"허리","waist, lower back"],[1634,"현금","cash"],
+[1635,"현재","present time, now"],[1636,"형","older brother (for males)"],
+[1637,"형님","older brother (honorific)"],[1638,"형제","sibling"],
+[1639,"호","number; issue"],[1640,"호랑이","tiger"],
+[1641,"호주","Australia"],[1642,"호텔","hotel"],
+[1643,"혼자","alone, by oneself"],[1644,"홈페이지","homepage, website"],
+[1645,"홍차","black tea"],[1646,"화","anger"],
+[1647,"화가","painter, artist"],[1648,"화나다","get angry"],
+[1649,"화내다","show anger, lose temper"],[1650,"화요일","Tuesday"],
+[1651,"화장실","restroom, toilet"],[1652,"화장품","cosmetics"],
+[1653,"화장하다","put on makeup"],[1654,"확인하다","confirm, check"],
+[1655,"환영하다","welcome"],[1656,"환자","patient"],
+[1657,"회사","company"],[1658,"회사원","company employee"],
+[1659,"회색","grey"],[1660,"회의","meeting, conference"],
+[1661,"횡단보도","crosswalk, pedestrian crossing"],[1662,"후","after"],
+[1663,"후배","junior, younger colleague"],[1664,"휴가","vacation, leave"],
+[1665,"휴대전화","mobile phone, cell phone"],[1666,"휴일","holiday"],
+[1667,"휴지","tissue; toilet paper"],[1668,"휴지통","trash can, waste bin"],
+[1669,"흐리다","cloudy, overcast"],[1670,"흰색","white color"],
+[1671,"힘","strength, power, energy"],
+];
+
+
+// ═══════════════ CATEGORY CONFIG ═══════════════
+const CAT_ORDER = [
+  "🍜 Food & Drink","👨‍👩‍👧 Family","📅 Time & Dates","📚 Education",
+  "🏥 Health","🏙️ Places","🚌 Transport","💪 Body","🌿 Nature & Weather",
+  "💼 Work & Jobs","😊 Feelings","🎨 Colors","👔 Clothes & Fashion",
+  "🏠 Home","🛍️ Shopping","⚽ Sports & Activities","💬 Expressions",
+  "📱 Technology","🌏 Countries","📖 General"
+];
+
+
+const CAT_COLOR = {
+  "🍜 Food & Drink":"#F97316","👨‍👩‍👧 Family":"#EC4899",
+  "📅 Time & Dates":"#8B5CF6","📚 Education":"#6366F1",
+  "🏥 Health":"#10B981","🏙️ Places":"#3B82F6",
+  "🚌 Transport":"#06B6D4","💪 Body":"#EF4444",
+  "🌿 Nature & Weather":"#22C55E","💼 Work & Jobs":"#94A3B8",
+  "😊 Feelings":"#EAB308","🎨 Colors":"#A855F7",
+  "👔 Clothes & Fashion":"#F43F5E","🏠 Home":"#F59E0B",
+  "🛍️ Shopping":"#FB7185","⚽ Sports & Activities":"#84CC16",
+  "💬 Expressions":"#0EA5E9","📱 Technology":"#818CF8",
+  "🌏 Countries":"#14B8A6","📖 General":"#6B7280"
+};
+
+
+function getCat(en) {
+  const e = en.toLowerCase();
+  if (/soup|noodle|kimchi|bulgogi|bibimbap|dumpling|ramen|pizza|sandwich|samgyetang|seolleongtang|kimbap|tteokbokki|jajangmyeon|ginseng chicken|galbi|bulgogi|hot pot/.test(e)) return "🍜 Food & Drink";
+  if (/\b(rice\b|meat\b|fish\b|fruit\b|snack|sauce|paste\b|cake|bread|candy|beer|juice\b|milk\b|coffee|tea\b|chocolate|potato|carrot|onion|garlic|tofu|chicken\b|beef|pork|shrimp|seaweed|egg\b|apple|orange\b|grape|strawberry|peach|banana|watermelon|sugar|salt\b|flour|radish|cucumber|persimmon|spicy|salty\b|sweet\b|sour\b|delicious|tasty|hungry|boil|stir-fry|bake|grill|pickle|taste|flavor|meal\b|breakfast|lunch|dinner|cooking|cuisine|vegetable|drink\b|eat\b)\b/.test(e)) return "🍜 Food & Drink";
+  if (/\b(mother|father|sister|brother|son\b|daughter|grandmother|grandfather|uncle|aunt|parent|husband|wife\b|cousin|sibling|family|married|nephew|niece|maternal|paternal)\b/.test(e)) return "👨‍👩‍👧 Family";
+  if (/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|tomorrow|yesterday|morning|afternoon|evening|night\b|january|february|march\b|april|june\b|july\b|august\b|september|october|november|december|weekday|weekend|holiday|vacation|semester|calendar|season\b|schedule)\b/.test(e)) return "📅 Time & Dates";
+  if (/\b(school\b|teacher|student|classroom|textbook|homework|lesson\b|lecture\b|exam|pencil|eraser|dictionary|blackboard|university|college|major\b|graduate|elementary|academy|diploma|notebook\b|reading\b)\b/.test(e)) return "📚 Education";
+  if (/\b(doctor\b|nurse|medicine\b|hospital\b|surgery|symptom|cough|fever|sick\b|pain\b|injury|wound|pharmacist|dentist|hospitalize|allergy|treatment|patient\b)\b/.test(e)) return "🏥 Health";
+  if (/\b(station\b|store\b|park\b|airport|market\b|museum|theater|library|bank\b|hotel|restaurant|church\b|building|city\b|town\b|neighborhood|village\b|street\b|alley|intersection|crosswalk|downtown|suburb|dormitory|pharmacy|salon|bakery|bookstore|florist|palace|temple\b|embassy|laundromat)\b/.test(e)) return "🏙️ Places";
+  if (/\b(bus\b|train\b|taxi\b|subway|airplane|car\b|bicycle|vehicle|drive\b|ride\b|depart|arrive\b|trip\b|map\b|terminal|airfield|passport|ticket\b|transfer)\b/.test(e)) return "🚌 Transport";
+  if (/\b(head\b|hand\b|foot\b|body\b|eye\b|nose\b|mouth\b|ear\b|neck\b|shoulder\b|knee\b|finger\b|toe\b|throat\b|waist\b|hair\b|face\b|blood\b|stomach\b|arm\b|chest\b|back\b)\b/.test(e)) return "💪 Body";
+  if (/\b(mountain|river\b|sea\b|rain\b|snow\b|wind\b|cloud\b|sky\b|flower\b|tree\b|nature\b|weather|spring\b|summer\b|autumn|winter\b|sunshine|typhoon|warm\b|cloudy|beach|forest|grass\b|island\b|bloom)\b/.test(e)) return "🌿 Nature & Weather";
+  if (/\b(work\b|job\b|company\b|employee|manager|salary|meeting\b|business|profession|occupation|engineer\b|lawyer|reporter|ceo|housewife|businessman|workplace|director|clerk)\b/.test(e)) return "💼 Work & Jobs";
+  if (/\b(happy\b|sad\b|angry\b|love\b|hate\b|fear\b|worry\b|sorry\b|glad\b|lonely|nervous|fun\b|enjoy\b|feeling\b|mood\b|stress\b|sorrow|impress)\b/.test(e)) return "😊 Feelings";
+  if (/color\b|black\b|white\b|red\b|blue\b|green\b|yellow\b|brown\b|grey\b|gray\b|pink\b|purple\b|sky blue/.test(e)) return "🎨 Colors";
+  if (/\b(shirt|pants\b|dress\b|skirt|jacket|coat\b|socks\b|shoes\b|hat\b|gloves|tie\b|suit\b|shorts\b|jeans|sweater|fashion|clothing|blouse|stockings|t-shirt|necktie|footwear|hanbok)\b/.test(e)) return "👔 Clothes & Fashion";
+  if (/\b(table\b|chair\b|bed\b|sofa|closet|shelf|desk\b|mirror\b|door\b|window\b|wall\b|kitchen|bathroom|living room|furniture|room\b|house\b|apartment|refrigerator|washing machine|vacuum|wardrobe)\b/.test(e)) return "🏠 Home";
+  if (/\b(shopping\b|buy\b|sell\b|price\b|cheap\b|expensive|money|pay\b|discount|sale\b|product|coin\b|won\b|dollar\b|currency|cash\b)\b/.test(e)) return "🛍️ Shopping";
+  if (/\b(soccer|basketball|baseball|volleyball|tennis|golf\b|swimming|skiing|skating|exercise\b|competition|player\b|team\b|olympic|taekwondo|hiking|dance\b|sport|athletics)\b/.test(e)) return "⚽ Sports & Activities";
+  if (/\b(hello|hi\b|nice to meet|congratulation|welcome\b|greeting\b|greet|excuse)\b/.test(e)) return "💬 Expressions";
+  if (/\b(phone\b|computer|internet|television|radio\b|camera\b|video\b|dvd|email|website|app\b)\b/.test(e)) return "📱 Technology";
+  if (/\b(korea\b|korean\b|japan\b|japanese\b|china\b|chinese\b|america|europe|asia\b|africa|russia|germany|france\b|vietnam|thailand|canada|australia|brazil|mexico|egypt|india\b|jordan\b|mongolia)\b/.test(e)) return "🌏 Countries";
+  return "📖 General";
+}
+
+
+// ═══════════════ PROCESSED DATA ═══════════════
+const WORDS = V.map(([id,ko,en]) => ({ id, ko, en, cat: getCat(en) }));
+const CATS = [...new Set(WORDS.map(w => w.cat))].sort((a,b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+const STORAGE_KEY = 'topik1_srs_v3';
+
+// ═══════════════ SRS HELPERS ═══════════════
+function newCard(){ return { interval:1, ease:2.5, reps:0, nextReview:0, correct:0, total:0 }; }
+
+function srsUpdate(card, ok){
+  const c = {...card};
+  c.total = (c.total||0)+1;
+  if(ok){
+    c.correct = (c.correct||0)+1;
+    c.reps = (c.reps||0)+1;
+    if(c.reps===1) c.interval=1;
+    else if(c.reps===2) c.interval=6;
+    else c.interval = Math.round(c.interval*c.ease);
+    c.ease = Math.max(1.3, c.ease+0.1);
+  } else {
+    c.reps=0; c.interval=1;
+    c.ease = Math.max(1.3, c.ease-0.2);
+  }
+  c.nextReview = Date.now() + c.interval*86400000;
+  return c;
+}
+
+function makeOptions(correct, pool){
+  const catPool = pool.filter(w => w.cat===correct.cat && w.id!==correct.id);
+  const src = catPool.length >= 3 ? catPool : pool.filter(w => w.id!==correct.id);
+  const wrong = [...src].sort(()=>Math.random()-0.5).slice(0,3);
+  return [...wrong, correct].sort(()=>Math.random()-0.5);
+}
+
+// ═══════════════ STATE ═══════════════
+const S = {
+  screen: 'home',
+  srs: {},
+  filter: 'due',
+  dir: 'ko',
+  activeCat: null,
+  queue: [],
+  qi: 0,
+  opts: [],
+  chosen: null,
+  sess: { correct:0, total:0 },
+};
+
+// ═══════════════ STORAGE ═══════════════
+async function loadSRS(){
+  try {
+    if(window.storage){
+      const r = await window.storage.get(STORAGE_KEY);
+      if(r) S.srs = JSON.parse(r.value);
+    }
+  } catch(_){}
+}
+
+async function saveSRS(){
+  try {
+    if(window.storage) await window.storage.set(STORAGE_KEY, JSON.stringify(S.srs));
+  } catch(_){}
+}
+
+// ═══════════════ COMPUTED ═══════════════
+function gStats(){
+  const now = Date.now();
+  return {
+    total: WORDS.length,
+    due: WORDS.filter(w => !S.srs[w.id] || S.srs[w.id].nextReview <= now).length,
+    learned: Object.values(S.srs).filter(c => c.reps >= 3).length,
+  };
+}
+
+function catStats(){
+  const now = Date.now(), m = {};
+  for(const cat of CATS){
+    const ws = WORDS.filter(w => w.cat===cat);
+    m[cat] = {
+      total: ws.length,
+      due: ws.filter(w => !S.srs[w.id] || S.srs[w.id].nextReview <= now).length,
+      learned: ws.filter(w => S.srs[w.id] && S.srs[w.id].reps >= 3).length,
+    };
+  }
+  return m;
+}
+
+// ═══════════════ ACTIONS ═══════════════
+function startStudy(catIdx, filter){
+  const now = Date.now();
+  const cat = catIdx < 0 ? null : CATS[catIdx];
+  let pool = cat ? WORDS.filter(w => w.cat===cat) : WORDS;
+  let q;
+  if(filter==='due') q = pool.filter(w => !S.srs[w.id] || S.srs[w.id].nextReview <= now);
+  else if(filter==='new') q = pool.filter(w => !S.srs[w.id]);
+  else q = [...pool];
+  q = q.sort(()=>Math.random()-0.5).slice(0,20);
+  if(!q.length){ alert('No cards available for this selection.'); return; }
+  S.activeCat = cat;
+  S.queue = q;
+  S.qi = 0;
+  S.chosen = null;
+  S.sess = { correct:0, total:0 };
+  S.opts = makeOptions(q[0], cat ? WORDS.filter(w=>w.cat===cat) : WORDS);
+  S.screen = 'study';
+  render();
+}
+
+function answer(optId){
+  if(S.chosen !== null) return;
+  const curr = S.queue[S.qi];
+  const ok = optId === curr.id;
+  S.chosen = optId;
+  const old = S.srs[curr.id] || newCard();
+  S.srs[curr.id] = srsUpdate(old, ok);
+  S.sess.total++;
+  if(ok) S.sess.correct++;
+  saveSRS();
+  render();
+}
+
+function nextCard(){
+  if(S.qi+1 >= S.queue.length){ S.screen='result'; render(); return; }
+  S.qi++;
+  S.chosen = null;
+  const pool = S.activeCat ? WORDS.filter(w=>w.cat===S.activeCat) : WORDS;
+  S.opts = makeOptions(S.queue[S.qi], pool);
+  render();
+}
+
+function setFilter(f){ S.filter=f; render(); }
+function setDir(d){ S.dir=d; render(); }
+function goHome(){ S.screen='home'; render(); }
+function repeat(){ startStudy(S.activeCat ? CATS.indexOf(S.activeCat) : -1, S.filter); }
+
+// ═══════════════ RENDER ═══════════════
+function render(){
+  const app = document.getElementById('app');
+  if(S.screen==='home') app.innerHTML = renderHome();
+  else if(S.screen==='study') app.innerHTML = renderStudy();
+  else app.innerHTML = renderResult();
+}
+
+// ─── HOME ───
+function renderHome(){
+  const gs = gStats(), cs = catStats();
+  const filterLabels = { due:'📅 Due', new:'✨ New', all:'📚 All' };
+
+  const statsHtml = [
+    { label:'Total', val:gs.total.toLocaleString(), color:'#A78BFA' },
+    { label:'Due Now', val:gs.due.toLocaleString(), color:'#F97316' },
+    { label:'Learned', val:gs.learned.toLocaleString(), color:'#4ADE80' },
+  ].map(s => `
+    <div class="stat">
+      <div class="stat-val" style="color:${s.color}">${s.val}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>
+  `).join('');
+
+  const filterHtml = ['due','new','all'].map(f => `
+    <button class="f-btn ${S.filter===f?'active':''}" onclick="setFilter('${f}')">${filterLabels[f]}</button>
+  `).join('');
+
+  const catHtml = CATS.map((cat, i) => {
+    const s = cs[cat];
+    const col = CAT_COLOR[cat] || '#6B7280';
+    const pct = s.total ? Math.round(s.learned/s.total*100) : 0;
+    const count = S.filter==='due' ? s.due : S.filter==='new' ? s.total-s.learned : s.total;
+    const emoji = cat.split(' ')[0];
+    const name = cat.slice(cat.indexOf(' ')+1);
+    return `
+      <button class="cat-card" onclick="startStudy(${i},'${S.filter}')"
+        style="--hover-color:${col}">
+        <span class="cat-emoji">${emoji}</span>
+        <span class="cat-name">${name}</span>
+        <div class="cat-bar-wrap">
+          <div class="cat-bar-fill" style="width:${pct}%;background:${col}"></div>
+        </div>
+        <div class="cat-foot">
+          <span class="cat-due" style="color:${col}">${count}</span>
+          <span class="cat-tot">${s.total}w</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div>
+      <div class="header">
+        <div class="header-inner">
+          <div>
+            <h1 class="h1"><span class="accent">TOPIK I</span> 어휘</h1>
+            <p class="h1-sub">1,671 beginner words · Spaced repetition</p>
+          </div>
+          <span style="font-size:28px">🇰🇷</span>
+        </div>
+      </div>
+      <div class="content">
+        <div class="stats">${statsHtml}</div>
+        <button class="study-all" onclick="startStudy(-1,'${S.filter}')">
+          <span>Study All Due Cards</span>
+          <span class="badge">${gs.due}</span>
+        </button>
+        <div class="filters">${filterHtml}</div>
+        <div class="cat-grid">${catHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ─── STUDY ───
+function renderStudy(){
+  const curr = S.queue[S.qi];
+  if(!curr) return '';
+  const catColor = CAT_COLOR[curr.cat] || '#6B7280';
+  const pct = Math.round((S.qi+1)/S.queue.length*100);
+  const answered = S.chosen !== null;
+  const isCorrect = answered && S.chosen === curr.id;
+
+  // Card face
+  const cardBorder = answered ? (isCorrect?'#22C55E33':'#EF444433') : '#1F1F23';
+  const cardFace = S.dir==='ko'
+    ? `<span class="card-ko">${curr.ko}</span>
+       <span class="card-hint">Choose the correct English meaning</span>`
+    : `<span class="card-en">${curr.en}</span>
+       <span class="card-hint">Choose the correct Korean word</span>`;
+
+  // Options
+  const optsHtml = S.opts.map(opt => {
+    const isThis = opt.id === curr.id;
+    const isChosen = opt.id === S.chosen;
+    let cls = 'opt';
+    if(answered){
+      if(isThis) cls += ' correct';
+      else if(isChosen) cls += ' wrong';
+    }
+    const label = S.dir==='ko'
+      ? opt.en
+      : `<span class="opt-ko">${opt.ko}</span>`;
+    const disabled = answered ? 'disabled' : '';
+    return `<button class="${cls}" onclick="answer(${opt.id})" ${disabled}>${label}</button>`;
+  }).join('');
+
+  // Feedback
+  let feedbackHtml = '';
+  if(answered){
+    if(isCorrect){
+      feedbackHtml = `<div class="feedback correct"><span class="fb-ok">✓ Correct!</span></div>`;
+    } else {
+      const ans = S.dir==='ko' ? curr.en : `<span style="font-family:'Noto Serif KR',serif">${curr.ko}</span>`;
+      feedbackHtml = `<div class="feedback wrong">
+        <span class="fb-wrong">✗ Answer: </span><span class="fb-ans">${ans}</span>
+      </div>`;
+    }
+  }
+
+  const nextLabel = S.qi+1>=S.queue.length ? 'Finish Session →' : 'Next →';
+  const nextHtml = answered ? `<button class="next-btn" onclick="nextCard()">${nextLabel}</button>` : '';
+
+  // Direction tabs
+  const dirHtml = ['ko','en'].map(d => {
+    const label = d==='ko' ? '한→EN' : 'EN→한';
+    return `<button class="dir-btn ${S.dir===d?'active':''}" 
+      style="${S.dir===d?`border-color:${catColor};color:${catColor}`:''}"
+      onclick="setDir('${d}')">${label}</button>`;
+  }).join('');
+
+  return `
+    <div>
+      <div class="study-header">
+        <div class="study-header-inner">
+          <button class="back-btn" onclick="goHome()">← Home</button>
+          <div class="prog-wrap">
+            <div class="prog-fill" style="width:${pct}%;background:${catColor}"></div>
+          </div>
+          <span class="study-counter">${S.qi+1}<span style="color:#3F3F46">/${S.queue.length}</span></span>
+          <span class="study-score">✓ ${S.sess.correct}/${S.sess.total}</span>
+        </div>
+      </div>
+      <div class="study-body">
+        <div class="dir-bar">
+          <span class="cat-tag" style="color:${catColor}">${curr.cat}</span>
+          <div class="dir-tabs">${dirHtml}</div>
+        </div>
+        <div class="card" style="border-color:${cardBorder}">
+          ${cardFace}
+        </div>
+        <div class="opts">${optsHtml}</div>
+        ${feedbackHtml}
+        ${nextHtml}
+      </div>
+    </div>
+  `;
+}
+
+// ─── RESULT ───
+function renderResult(){
+  const pct = S.sess.total>0 ? Math.round(S.sess.correct/S.sess.total*100) : 0;
+  const emoji = pct>=90?'🎉':pct>=70?'👍':pct>=50?'💪':'📖';
+  const msg = pct>=90?'Outstanding!':pct>=70?'Great work!':pct>=50?'Keep going!':'Keep practicing!';
+  const catIdx = S.activeCat ? CATS.indexOf(S.activeCat) : -1;
+
+  return `
+    <div class="result">
+      <div class="result-inner">
+        <span class="result-emoji">${emoji}</span>
+        <span class="result-pct">${pct}%</span>
+        <span class="result-msg">${msg}</span>
+        <span class="result-sub">${S.sess.correct} correct out of ${S.sess.total} cards</span>
+        <div class="result-btns">
+          <button class="r-primary" onclick="repeat()">Study Again</button>
+          <button class="r-secondary" onclick="goHome()">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════ INIT ═══════════════
+(async function init(){
+  await loadSRS();
+  render();
+})();
+</script>
+</body>
+</html>
